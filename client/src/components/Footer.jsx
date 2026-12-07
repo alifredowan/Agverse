@@ -10,10 +10,10 @@ export default function Footer({ t, onOpenPrivacy, onOpenTerms }) {
   const navLinks = t.footer.links;
 
   return (
-    <footer className="bg-[#0D1512] text-white/80 pt-16 pb-12 border-t border-white/10">
+    <footer className="bg-[#E6EFE9] dark:bg-[#06201D] text-[#14201B]/85 dark:text-white/80 pt-16 pb-12 border-t border-[#0B3D2E]/15 dark:border-white/10 transition-colors duration-300">
       <div className="section-container">
         {/* Top Tier */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#0B3D2E]/15 dark:border-white/10 items-start">
           {/* Logo & Tagline (5 cols) */}
           <div className="md:col-span-5">
             <a
@@ -42,23 +42,23 @@ export default function Footer({ t, onOpenPrivacy, onOpenTerms }) {
                   />
                 </svg>}
               </div>
-              <span className="font-heading font-extrabold text-2xl tracking-tight text-white">
-                {t.brand === "AGverse" ? <>AG<span className="text-[#8BC34A]">verse</span></> : t.brand}
+              <span className="font-heading font-extrabold text-2xl tracking-tight text-[#0B3D2E] dark:text-white">
+                {t.brand === "AGverse" ? <>AG<span className="text-[#2CC56F] dark:text-[#8BC34A]">verse</span></> : t.brand}
               </span>
             </a>
 
-            <p className="text-sm text-white/70 max-w-sm mb-4">
+            <p className="text-sm text-[#14201B]/75 dark:text-white/70 max-w-sm mb-4">
               {t.footer.tagline}
             </p>
 
-            <div className="text-xs text-white/50">
+            <div className="text-xs text-[#14201B]/60 dark:text-white/50">
               {t.footer.location}
             </div>
           </div>
 
           {/* Nav links (4 cols) */}
           <div className="md:col-span-4">
-            <div className="text-xs font-mono uppercase tracking-wider text-[#8BC34A] font-semibold mb-4">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#0B3D2E] dark:text-[#8BC34A] font-semibold mb-4">
               {t.footer.navigationLabel}
             </div>
             <ul className="grid grid-cols-2 gap-2 text-sm">
@@ -66,7 +66,7 @@ export default function Footer({ t, onOpenPrivacy, onOpenTerms }) {
                 <li key={link.href}>
                   <a
                     href={safeLink(link.href?.startsWith("#") && t.homeHref.startsWith("/") ? "/" + link.href : link.href)}
-                    className="hover:text-[#8BC34A] transition-colors py-1 inline-block"
+                    className="hover:text-[#0B3D2E] dark:hover:text-[#8BC34A] transition-colors py-1 inline-block"
                   >
                     {link.label}
                   </a>
@@ -135,7 +135,7 @@ export default function Footer({ t, onOpenPrivacy, onOpenTerms }) {
 
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-white/70 hover:text-[#8BC34A] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#14201B]/75 dark:text-white/70 hover:text-[#0B3D2E] dark:hover:text-[#8BC34A] transition-colors"
               aria-label="Back to top"
             >
               <span>{t.footer.backToTop}</span>
@@ -145,7 +145,7 @@ export default function Footer({ t, onOpenPrivacy, onOpenTerms }) {
         </div>
 
         {/* Bottom Tier */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#14201B]/60 dark:text-white/50 gap-4">
           <div>{t.footer.copyright}</div>
           <div className="flex items-center gap-6">
             <button

@@ -6,7 +6,7 @@
   --color-primary: #0B3D2E;
   --color-accent: #8BC34A;
   --color-accent-hover: #9CCC65;
-  --color-sand: #F5F1E8;
+  --color-sand: #F2F7F4;
   --color-charcoal: #14201B;
   --color-white: #FFFFFF;
 }
@@ -53,7 +53,7 @@
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #F5F1E8;
+    background: #F2F7F4;
   }
   .dark ::-webkit-scrollbar-track {
     background: #0B3D2E;

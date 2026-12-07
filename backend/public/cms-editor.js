@@ -111,23 +111,46 @@ function field(parent, data, key, name = key) {
         tip.className = 'muted';
     }
     if (mediaField(key, name)) {
-        const uploadLabel = element('label', key === 'mp4' ? 'Upload MP4 (up to 50 MB)' : 'Upload image', wrapper);
-        const upload = element('input', '', uploadLabel);
+        const card = element('div', '', wrapper);
+        card.className = 'media-card';
+
+        const previewBox = element('div', '', card);
+        previewBox.className = 'media-preview-box';
+
+        const controls = element('div', '', card);
+        controls.className = 'media-controls';
+
+        const dropzone = element('label', '', controls);
+        dropzone.className = 'media-dropzone';
+        const dropText = element('span', key === 'mp4' ? 'Drop or click to upload MP4 (max 50 MB)' : 'Drop or click to upload image', dropzone);
+        const upload = element('input', '', dropzone);
         upload.type = 'file';
         upload.accept = key === 'mp4' ? 'video/mp4' : 'image/jpeg,image/png,image/webp,image/gif,image/avif';
+
+        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', () => dropzone.classList.remove('dragover'));
+
         const renderPreview = () => {
-            wrapper.querySelector('img,video')?.remove();
-            if (!/^\/(?:cms-media|images|assets)\/[\w.-]+$/.test(String(data[key]))) return;
-            const asset = element(key === 'mp4' ? 'video' : 'img', '', wrapper);
+            previewBox.replaceChildren();
+            if (!/^\/(?:cms-media|images|assets)\/[\w.-]+$/.test(String(data[key]))) {
+                const empty = element('span', key === 'mp4' ? 'No video selected' : 'No image selected', previewBox);
+                empty.className = 'media-empty';
+                return;
+            }
+            const asset = element(key === 'mp4' ? 'video' : 'img', '', previewBox);
             asset.src = data[key];
             if (key === 'mp4') { asset.controls = true; asset.preload = 'metadata'; }
             else asset.alt = 'Selected image';
         };
-        const reuse = element('label', 'Reuse an uploaded file', wrapper);
-        const choices = element('select', '', reuse);
+
+        const row = element('div', '', controls);
+        row.className = 'media-row';
+        const choices = element('select', '', row);
+        choices.setAttribute('aria-label', 'Reuse an uploaded file');
         const fillChoices = () => {
             choices.replaceChildren();
-            element('option', 'Select a file', choices).value = '';
+            element('option', 'Reuse uploaded file…', choices).value = '';
             files.filter((url) => url.endsWith('.mp4') === (key === 'mp4')).forEach((url) => {
                 element('option', url.split('/').at(-1), choices).value = url;
             });
@@ -140,12 +163,24 @@ function field(parent, data, key, name = key) {
             input.oninput();
             renderPreview();
         };
+
+        const clearBtn = button(row, 'Clear', () => {
+            input.value = '';
+            input.oninput();
+            choices.value = '';
+            renderPreview();
+        });
+        clearBtn.type = 'button';
+        clearBtn.className = 'media-clear';
+
         renderPreview();
         input.addEventListener('change', renderPreview);
+        input.addEventListener('input', renderPreview);
         upload.onchange = async () => {
             if (!upload.files[0]) return;
             busy = true;
             upload.disabled = true;
+            dropText.textContent = 'Uploading…';
             const payload = new FormData();
             payload.append('file', upload.files[0]);
             tell('Uploading…');

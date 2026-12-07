@@ -103,7 +103,7 @@ export default function CmsApp() {
   const t = { ...settings, homeHref: path === '/' ? '#home' : '/#home' };
   const openAudit = () => setCalendar(true);
   return (
-    <div className="min-h-screen bg-[#F5F1E8] dark:bg-[#0B3D2E] text-[#14201B] dark:text-[#F5F1E8] flex flex-col">
+    <div className="min-h-screen bg-[#F2F7F4] dark:bg-[#0B3D2E] text-[#14201B] dark:text-[#F2F7F4] flex flex-col">
       <Navbar t={t} lang={lang} setLang={setLang} isDark={isDark} setIsDark={setIsDark} onOpenAudit={openAudit} solid={page?.blocks.find((block) => block.enabled)?.type !== 'hero'}>
         {isPreview && (
           <p className="bg-[#8BC34A] px-4 py-1.5 text-center text-sm text-[#0B3D2E]">
