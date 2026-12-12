@@ -276,8 +276,8 @@
         <nav class="nav" id="nav">
             <div class="nav-group">Content</div>
             <a href="#/dashboard" data-route="dashboard"><svg class="ic"><use href="#i-dashboard"/></svg>Dashboard</a>
-            <a href="#/pages" data-route="pages"><svg class="ic"><use href="#i-page"/></svg>Pages<span class="count num" data-count="pages"></span></a>
-            <a href="#/articles" data-route="articles"><svg class="ic"><use href="#i-article"/></svg>Articles<span class="count num" data-count="articles"></span></a>
+            <a href="#/pages" data-route="pages"><svg class="ic"><use href="#i-page"/></svg>Pages</a>
+            <a href="#/articles" data-route="articles"><svg class="ic"><use href="#i-article"/></svg>Articles</a>
             <a href="#/settings" data-route="settings"><svg class="ic"><use href="#i-settings"/></svg>Site settings</a>
             <div class="nav-group">Inbox</div>
             <a href="#/audits" data-route="audits"><svg class="ic"><use href="#i-sprout"/></svg>Audit requests<span class="count num" data-count="audits"></span></a>

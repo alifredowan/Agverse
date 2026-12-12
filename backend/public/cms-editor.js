@@ -186,8 +186,6 @@ function setNav(name) {
         else link.removeAttribute('aria-current');
     });
     const counts = {
-        pages: [entries.filter((e) => e.kind === 'page').length, false],
-        articles: [entries.filter((e) => e.kind === 'article').length, false],
         audits: [unread(data.audits), true],
         messages: [unread(data.messages), true],
     };
@@ -645,6 +643,39 @@ function fieldGrid(obj, target = obj) {
     return grid;
 }
 
+/* Section types whose fields should be grouped and named the way they appear on the site. */
+const SECTION_LAYOUTS = {
+    contact: [
+        ['Heading', [['eyebrow', 'Small label above the title'], ['title', 'Title'], ['pitch', 'Intro text']]],
+        ['Contact details', [['location', 'Address: first line'], ['locationDetail', 'Address: second line'],
+            ['inquiries', 'Email: heading'], ['email', 'Email address'],
+            ['office', 'Phone: heading'], ['phone', 'Phone number']], 'The three lines with icons beside the form. The email address is also used as the fallback when the form can\'t send.'],
+        ['Discovery call box', [['expedited', 'Heading'], ['discovery', 'Text'], ['chooseDate', 'Button']], 'The "Pick a Date" box. Booking times and confirmation text are in Site settings → Audit calendar.'],
+        ['Form', [['form', 'Form labels and placeholders'], ['responseTime', 'Message after sending'], ['sendAgain', '"Send another" button']]],
+    ],
+};
+
+function sectionFields(type, obj) {
+    const layout = SECTION_LAYOUTS[type];
+    if (!layout) return fieldGrid(obj);
+    const used = new Set();
+    const wrap = h('div', { class: 'field-groups' });
+    for (const [title, keys, note] of layout) {
+        const present = keys.filter(([key]) => key in obj);
+        if (!present.length) continue;
+        const grid = h('div', { class: 'fields' });
+        present.forEach(([key, label]) => { used.add(key); field(grid, obj, key, label); });
+        wrap.append(h('div', { class: 'field-group' }, h('h3', { text: title }), note ? h('p', { class: 'muted', text: note }) : null, grid));
+    }
+    const rest = Object.keys(obj).filter((key) => !used.has(key));
+    if (rest.length) {
+        const grid = h('div', { class: 'fields' });
+        rest.forEach((key) => field(grid, obj, key));
+        wrap.append(h('div', { class: 'field-group' }, h('h3', { text: 'Other' }), grid));
+    }
+    return wrap;
+}
+
 function mediaKey(key) {
     return /^(image|bgImage|logo|cover|poster|mp4)$/i.test(key);
 }
@@ -813,7 +844,7 @@ function sectionsCard() {
                         }, false, 'danger'))));
             const body = h('div', { class: 'section-body' });
             item.append(body);
-            const fill = () => { if (!body.childElementCount) body.append(fieldGrid(draft.content[lang][block.id])); };
+            const fill = () => { if (!body.childElementCount) body.append(sectionFields(block.type, draft.content[lang][block.id])); };
             if (item.open) fill();
             item.addEventListener('toggle', fill);
             list.append(h('li', {}, item));

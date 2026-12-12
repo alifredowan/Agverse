@@ -89,6 +89,11 @@
     .tabs .code { font-size: 0.6875rem; font-weight: 600; padding: 0.05rem 0.35rem; border-radius: 4px; background: var(--surface-3); color: var(--muted); }
     .tabs .ar { font-family: 'Tajawal', sans-serif; font-size: 0.9375rem; }
 
+    .field-groups { display: grid; gap: 1.5rem; }
+    .field-group + .field-group { padding-top: 1.25rem; border-top: 1px solid var(--border); }
+    .field-group h3 { font-size: 0.8125rem; font-weight: 600; margin: 0 0 0.2rem; }
+    .field-group > p { font-size: 0.75rem; margin: 0 0 0.75rem; max-width: 70ch; }
+    .field-group h3 + .fields { margin-top: 0.6rem; }
     .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem 1rem; }
     .fields > .wide { grid-column: 1 / -1; }
     .field { display: grid; gap: 0.35rem; min-width: 0; }
