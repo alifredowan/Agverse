@@ -22,5 +22,9 @@ class ContactSubmission extends Model
         'ip',
         'user_agent',
         'status',
+        'read_at',
+        'admin_note',
     ];
+
+    protected $casts = ['read_at' => 'datetime'];
 }

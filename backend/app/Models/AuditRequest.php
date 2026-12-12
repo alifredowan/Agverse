@@ -22,5 +22,9 @@ class AuditRequest extends Model
         'interest',
         'notes',
         'status',
+        'read_at',
+        'admin_note',
     ];
+
+    protected $casts = ['read_at' => 'datetime'];
 }
