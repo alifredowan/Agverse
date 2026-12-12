@@ -73,7 +73,7 @@ export default function Contact({ t, selectedInterest, onOpenCalendar }) {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success) {
         setIsSuccess(true);
@@ -92,9 +92,7 @@ export default function Contact({ t, selectedInterest, onOpenCalendar }) {
       }
     } catch (err) {
       console.error('Contact submission error:', err);
-      // Fallback optimistic resolution for static previews
-      setIsSuccess(true);
-      setSubmissionId(`AGV-LOCAL-${Date.now().toString(36).toUpperCase()}`);
+      setServerError(`We couldn't send your message. Check your connection and try again, or email ${t.contact.email}.`);
     } finally {
       setIsSubmitting(false);
     }

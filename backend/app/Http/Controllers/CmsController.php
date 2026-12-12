@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditRequest;
 use App\Models\CmsEntry;
+use App\Models\ContactSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -33,7 +35,7 @@ class CmsController extends Controller
         return redirect('/admin/login');
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $files = array_map(fn (string $path) => '/cms-media/'.basename($path), Storage::disk('public')->files('cms'));
 
@@ -44,7 +46,55 @@ class CmsController extends Controller
             'files' => $files,
             'templates' => $defaults['home']['content'],
             'settingsTemplate' => $defaults['site'],
+            'audits' => $this->leads(fn () => AuditRequest::latest()->latest('id')->limit(200)->get(['id', 'reference_id', 'full_name', 'email', 'phone', 'farm_name', 'location', 'farm_size', 'interest', 'notes', 'status', 'read_at', 'admin_note', 'created_at'])),
+            'messages' => $this->leads(fn () => ContactSubmission::latest()->latest('id')->limit(200)->get(['id', 'submission_id', 'full_name', 'email', 'phone', 'company', 'interest', 'message', 'status', 'read_at', 'admin_note', 'created_at'])),
+            'adminEmail' => $request->user()?->email,
         ]);
+    }
+
+    /** Stage each lead type can move through. The first one is the stage new submissions start in. */
+    public const LEAD_STAGES = [
+        'audits' => ['pending', 'contacted', 'scheduled', 'completed', 'declined'],
+        'messages' => ['new', 'replied', 'closed'],
+    ];
+
+    public function updateLead(Request $request, string $kind, int $id)
+    {
+        abort_unless(isset(self::LEAD_STAGES[$kind]), 404);
+
+        $data = $request->validate([
+            'status' => ['sometimes', Rule::in(self::LEAD_STAGES[$kind])],
+            'read' => 'sometimes|boolean',
+            'admin_note' => 'sometimes|nullable|string|max:5000',
+        ]);
+
+        $lead = ($kind === 'audits' ? AuditRequest::class : ContactSubmission::class)::findOrFail($id);
+
+        if (array_key_exists('read', $data)) {
+            $lead->read_at = $data['read'] ? ($lead->read_at ?? now()) : null;
+        }
+        if (isset($data['status'])) {
+            $lead->status = $data['status'];
+            $lead->read_at ??= now();
+        }
+        if (array_key_exists('admin_note', $data)) {
+            $lead->admin_note = $data['admin_note'];
+        }
+        $lead->save();
+
+        return response()->json(['status' => $lead->status, 'read_at' => $lead->read_at, 'admin_note' => $lead->admin_note]);
+    }
+
+    /** Leads live on a separate connection; the admin must still load when it is down. */
+    private function leads(callable $query)
+    {
+        try {
+            return $query();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return null;
+        }
     }
 
     public function save(Request $request)
