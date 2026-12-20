@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "AGverse Public Mobile API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Set baseUrl to the HTTPS backend origin without /api or trailing slash. No login required. Use staging for POST requests. Both forms return 400 on invalid input and 429 when rate limited (15/min)."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://example.invalid"
+    },
+    {
+      "key": "articleSlug",
+      "value": "replace-with-published-slug"
+    }
+  ],
+  "item": [
+    {
+      "name": "Home",
+      "request": {
+        "description": "Published page content and site settings. Resolve /cms-media/ paths against baseUrl. Missing pages return 404.",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cms?path=/"
+      }
+    },
+    {
+      "name": "Articles",
+      "request": {
+        "description": "Read articles[].slug and set articleSlug before the next request.",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cms?path=/articles"
+      }
+    },
+    {
+      "name": "Article",
+      "request": {
+        "description": "Published article in content. Missing articles return 404.",
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cms?path=/articles/{{articleSlug}}"
+      }
+    },
+    {
+      "name": "Contact",
+      "request": {
+        "description": "Creates a message. 200 returns submissionId. Optional fields: phone, company, interest.",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/contact",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Demo User\",\n  \"email\": \"demo@example.com\",\n  \"message\": \"Please send details.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Request an audit",
+      "request": {
+        "description": "Creates a request. 201 returns referenceId. Optional fields: location, farmSize, interest, notes. Omitted location defaults to Dubai, UAE.",
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/audit-request",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Demo User\",\n  \"email\": \"demo@example.com\",\n  \"phone\": \"+971500000000\",\n  \"farmName\": \"Demo Farm\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "AGverse Contact Practice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Send message (200)",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8099/api/contact",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Alif\",\n  \"email\": \"alif@example.com\",\n  \"message\": \"My first API test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2 - Invalid email (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8099/api/contact",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Alif\",\n  \"email\": \"wrong\",\n  \"message\": \"My first API test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
