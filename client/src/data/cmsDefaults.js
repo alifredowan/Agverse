@@ -154,12 +154,33 @@ const globalCopy = {
   }
 };
 
+const solutions = {
+  en: { label: 'Solutions', ai: 'Yield forecasts and early crop warnings', robotics: 'Robots for planting, weeding and harvesting', drones: 'Aerial maps that spot crop stress early', roi: 'Estimate savings for your own farm', sustainability: 'How we cut water use and waste' },
+  ar: { label: 'الحلول', ai: 'توقعات الإنتاج وتنبيهات مبكرة للمحاصيل', robotics: 'روبوتات للزراعة وإزالة الأعشاب والحصاد', drones: 'خرائط جوية تكشف إجهاد المحاصيل مبكراً', roi: 'قدّر التوفير المتوقع لمزرعتك', sustainability: 'كيف نقلل استهلاك المياه والهدر' },
+};
+
+/** The top menu. An item with a `submenu` opens a panel instead of linking anywhere itself. */
+function menuLinks(lang, t) {
+  const copy = solutions[lang];
+  return [
+    { label: copy.label, submenu: [
+      ...t.technology.items.map((item) => ({ label: item.title, note: copy[item.id], href: productPages[item.id] })),
+      { label: t.nav.roi, note: copy.roi, href: '#roi' },
+      { label: t.nav.sustainability, note: copy.sustainability, href: '#sustainability' },
+    ] },
+    { label: t.nav.technology, href: '#technology' },
+    { label: t.nav.proof, href: '#case-studies' },
+    { label: t.nav.about, href: '#about' },
+    { label: lang === 'ar' ? 'المقالات' : 'Articles', href: '/articles' },
+  ];
+}
+
 export const defaultSettings = Object.fromEntries(Object.entries(translations).map(([lang, t]) => {
   const links = Object.entries(destinations).map(([key, href]) => ({ label: t.nav[key], href }));
   return [lang, {
     ...globalCopy,
     brand: 'AGverse', logo: '', logoAlt: 'AGverse', whatsapp: '', analyticsId: '', seoTitle: defaultPage.content[lang].meta.title, seoDescription: t.hero.subtitle,
-    nav: { ...t.nav, links: [...links, { label: lang === 'ar' ? 'المقالات' : 'Articles', href: '/articles' }] },
+    nav: { ...t.nav, links: menuLinks(lang, t) },
     footer: {
       ...t.footer, backToTop: lang === 'ar' ? 'العودة إلى الأعلى' : 'Back to top',
       groups: [

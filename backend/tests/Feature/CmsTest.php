@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\CmsEntry;
 use App\Models\User;
 use Database\Seeders\CmsAdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -104,5 +105,30 @@ class CmsTest extends TestCase
         $this->get($url)->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
         $this->postJson('/admin/upload', ['file' => UploadedFile::fake()->create('document.txt', 2)])
             ->assertUnprocessable()->assertJsonValidationErrors('file');
+    }
+
+    public function test_original_menu_is_grouped_but_a_customised_one_is_kept(): void
+    {
+        $this->seed();
+        $site = CmsEntry::where('kind', 'settings')->firstOrFail();
+        $grouped = $site->published['en']['nav']['links'];
+        $this->assertCount(5, $grouped[0]['submenu']);
+
+        $flat = array_map(fn ($href) => ['label' => 'My '.$href, 'href' => $href],
+            ['#about', '#technology', '#sustainability', '#roi', '#case-studies', '#faq', '/articles']);
+        $published = $site->published;
+        $published['en']['nav']['links'] = $flat;
+        $draft = $published;
+        $draft['en']['nav']['links'] = array_slice($flat, 1);
+        $site->update(['published' => $published, 'draft' => $draft]);
+
+        (require database_path('migrations/2026_12_27_000004_group_menu_under_solutions.php'))->up();
+
+        $site->refresh();
+        $links = $site->published['en']['nav']['links'];
+        $this->assertSame(array_column($grouped[0]['submenu'], 'href'), array_column($links[0]['submenu'], 'href'));
+        $this->assertSame('My #roi', $links[0]['submenu'][3]['label']);
+        $this->assertSame('My #about', $links[3]['label']);
+        $this->assertSame(array_slice($flat, 1), $site->draft['en']['nav']['links']);
     }
 }

@@ -831,28 +831,46 @@
         "skipToContent": "Skip to main content",
         "links": [
           {
-            "label": "About",
-            "href": "#about"
+            "label": "Solutions",
+            "submenu": [
+              {
+                "label": "AI & Machine Learning",
+                "note": "Yield forecasts and early crop warnings",
+                "href": "/ai-machine-learning"
+              },
+              {
+                "label": "Autonomous Robotics",
+                "note": "Robots for planting, weeding and harvesting",
+                "href": "/autonomous-robotics"
+              },
+              {
+                "label": "Advanced Drone Fleet",
+                "note": "Aerial maps that spot crop stress early",
+                "href": "/drone-fleet"
+              },
+              {
+                "label": "ROI Calculator",
+                "note": "Estimate savings for your own farm",
+                "href": "#roi"
+              },
+              {
+                "label": "Sustainability",
+                "note": "How we cut water use and waste",
+                "href": "#sustainability"
+              }
+            ]
           },
           {
             "label": "Technology",
             "href": "#technology"
           },
           {
-            "label": "Sustainability",
-            "href": "#sustainability"
-          },
-          {
-            "label": "ROI Calculator",
-            "href": "#roi"
-          },
-          {
             "label": "Case Studies",
             "href": "#case-studies"
           },
           {
-            "label": "FAQ",
-            "href": "#faq"
+            "label": "About",
+            "href": "#about"
           },
           {
             "label": "Articles",
@@ -1006,28 +1024,46 @@
         "skipToContent": "التخطي إلى المحتوى الرئيسي",
         "links": [
           {
-            "label": "عن المنظومة",
-            "href": "#about"
+            "label": "الحلول",
+            "submenu": [
+              {
+                "label": "الذكاء الاصطناعي وتعلم الآلة",
+                "note": "توقعات الإنتاج وتنبيهات مبكرة للمحاصيل",
+                "href": "/ai-machine-learning"
+              },
+              {
+                "label": "الروبوتات الحقلية المستقلة",
+                "note": "روبوتات للزراعة وإزالة الأعشاب والحصاد",
+                "href": "/autonomous-robotics"
+              },
+              {
+                "label": "أسطول الطائرات المسيرة المتقدم",
+                "note": "خرائط جوية تكشف إجهاد المحاصيل مبكراً",
+                "href": "/drone-fleet"
+              },
+              {
+                "label": "حاسبة العائد",
+                "note": "قدّر التوفير المتوقع لمزرعتك",
+                "href": "#roi"
+              },
+              {
+                "label": "الاستدامة",
+                "note": "كيف نقلل استهلاك المياه والهدر",
+                "href": "#sustainability"
+              }
+            ]
           },
           {
             "label": "التقنيات",
             "href": "#technology"
           },
           {
-            "label": "الاستدامة",
-            "href": "#sustainability"
-          },
-          {
-            "label": "حاسبة العائد",
-            "href": "#roi"
-          },
-          {
             "label": "المشاريع النموذجية",
             "href": "#case-studies"
           },
           {
-            "label": "الأسئلة الشائعة",
-            "href": "#faq"
+            "label": "عن المنظومة",
+            "href": "#about"
           },
           {
             "label": "المقالات",
