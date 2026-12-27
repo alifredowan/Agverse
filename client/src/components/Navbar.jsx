@@ -83,7 +83,7 @@ export default function Navbar({ lang, setLang, t, isDark, setIsDark, onOpenAudi
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={safeLink(link.href?.startsWith("#") && t.homeHref.startsWith("/") ? "/" + link.href : link.href)}
+                href={safeLink(t.link(link.href))}
                 className="text-sm font-medium text-white/80 hover:text-[#8BC34A] transition-colors focus-visible:ring-1 focus-visible:ring-[#8BC34A] rounded px-1.5 py-0.5"
               >
                 {link.label}
@@ -114,7 +114,7 @@ export default function Navbar({ lang, setLang, t, isDark, setIsDark, onOpenAudi
 
             {/* Contact Us CTA Button */}
             <a
-              href={t.homeHref.startsWith("/") ? "/#contact" : "#contact"}
+              href={t.link('#contact')}
               className="btn-primary text-xs !py-2.5 !px-5 gap-1.5"
             >
               <span>{t.nav.contact}</span>
@@ -190,7 +190,7 @@ export default function Navbar({ lang, setLang, t, isDark, setIsDark, onOpenAudi
                   {navLinks.map((link) => (
                     <a
                       key={link.href}
-                      href={safeLink(link.href?.startsWith("#") && t.homeHref.startsWith("/") ? "/" + link.href : link.href)}
+                      href={safeLink(t.link(link.href))}
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-lg font-medium text-white/90 hover:text-[#8BC34A] transition-colors py-1"
                     >
@@ -202,7 +202,7 @@ export default function Navbar({ lang, setLang, t, isDark, setIsDark, onOpenAudi
 
               <div className="pt-6 border-t border-white/10 flex flex-col gap-3">
                 <a
-                  href={t.homeHref.startsWith("/") ? "/#contact" : "#contact"}
+                  href={t.link('#contact')}
                   onClick={() => setMobileMenuOpen(false)}
                   className="btn-primary w-full text-center"
                 >

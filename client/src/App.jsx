@@ -17,6 +17,9 @@ import LegalModal from './components/LegalModal';
 import CookieBanner from './components/CookieBanner';
 import { Articles, ContentBlock } from './components/CmsContent';
 import { defaultPage, defaultSettings } from './data/cmsDefaults';
+import { localizeHref, pagePath, pageUrlFor, urlLang } from './lib/locale';
+import WhatsAppButton from './components/WhatsAppButton';
+import { loadAnalytics } from './lib/analytics';
 
 const sections = {
   hero: Hero, about: About, technology: Technology, stats: Statistics, ctaBanner: CallToAction,
@@ -24,13 +27,21 @@ const sections = {
   caseStudies: CaseStudiesAndProof, faq: FaqAccordion, contact: Contact,
 };
 
-const path = window.location.pathname.replace(/\/$/, '') || '/';
+const path = pagePath;
 const isPreview = new URLSearchParams(window.location.search).has('preview');
 const fetchPath = isPreview ? '/admin/preview' : '/api/cms';
 
 export default function CmsApp() {
-  const [lang, setLang] = useState(() => localStorage.getItem('agverse-language') === 'ar' ? 'ar' : 'en');
-  const [isDark, setIsDark] = useState(false);
+  const [lang, setLangState] = useState(urlLang);
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem('agverse-theme');
+    return saved ? saved === 'dark' : window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  });
+  // Switching language moves to that language's URL without reloading the page.
+  const setLang = (next) => {
+    setLangState(next);
+    window.history.replaceState(null, '', pageUrlFor(next) + window.location.search + window.location.hash);
+  };
   const [interest, setInterest] = useState('Tech Audit');
   const [calendar, setCalendar] = useState(false);
   const [legal, setLegal] = useState(null);
@@ -52,11 +63,11 @@ export default function CmsApp() {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    localStorage.setItem('agverse-language', lang);
   }, [lang]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+    localStorage.setItem('agverse-theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
   const publishedSettings = site?.settings?.[lang];
@@ -81,7 +92,7 @@ export default function CmsApp() {
     const metadata = {
       'meta[name="title"], meta[property="og:title"], meta[property="twitter:title"]': title,
       'meta[name="description"], meta[property="og:description"], meta[property="twitter:description"]': description,
-      'meta[property="og:url"], meta[property="twitter:url"]': new URL(path, window.location.origin).href,
+      'meta[property="og:url"], meta[property="twitter:url"]': new URL(pageUrlFor(lang), window.location.origin).href,
       'meta[property="og:site_name"], meta[name="author"]': settings.brand,
       'meta[property="og:locale"]': lang === 'ar' ? 'ar_AE' : 'en_US',
       'meta[property="og:type"]': article ? 'article' : 'website',
@@ -90,17 +101,35 @@ export default function CmsApp() {
       if (value) document.querySelectorAll(selector).forEach((element) => { element.content = value; });
     }
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = new URL(path, window.location.origin).href;
+    if (canonical) canonical.href = new URL(pageUrlFor(lang), window.location.origin).href;
+    for (const [hreflang, target] of [['en', 'en'], ['ar', 'ar'], ['x-default', 'en']]) {
+      let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+      if (!link) {
+        link = Object.assign(document.createElement('link'), { rel: 'alternate', hreflang });
+        document.head.append(link);
+      }
+      link.href = new URL(pageUrlFor(target), window.location.origin).href;
+    }
   }, [title, description, settings.brand, lang, article]);
+
+  const analyticsId = site?.settings?.en?.analyticsId;
+  useEffect(() => {
+    if (!analyticsId) return undefined;
+    loadAnalytics(analyticsId);
+    const onConsent = () => loadAnalytics(analyticsId);
+    window.addEventListener('agverse-consent', onConsent);
+    return () => window.removeEventListener('agverse-consent', onConsent);
+  }, [analyticsId]);
 
   const handleInterest = (name) => {
     setInterest(name);
     const contact = document.getElementById('contact');
     if (contact) contact.scrollIntoView({ behavior: 'smooth' });
-    else if (path !== '/') window.location.assign('/#contact');
+    else if (path !== '/') window.location.assign(localizeHref('#contact', lang));
   };
 
-  const t = { ...settings, homeHref: path === '/' ? '#home' : '/#home' };
+  const link = (href) => localizeHref(href, lang);
+  const t = { ...settings, link, homeHref: link('#home') };
   const openAudit = () => setCalendar(true);
   return (
     <div className="min-h-screen bg-[#F2F7F4] dark:bg-[#0B3D2E] text-[#14201B] dark:text-[#F2F7F4] flex flex-col">
@@ -112,15 +141,15 @@ export default function CmsApp() {
         )}
       </Navbar>
       <main id="main-content" className="flex-1">
-        {page ? page.blocks.filter((block) => block.enabled).map((block) => {
+        {page ? page.blocks.filter((block) => block.enabled).map((block, index) => {
           const content = page.content?.[lang]?.[block.id] ?? page.content?.en?.[block.id];
           if (!content) return null;
           const Section = sections[block.type];
           return Section
             ? <Section key={block.id} lang={lang} t={{ ...t, [block.type]: { ...defaultPage.content[lang][block.type], ...content } }} onSelectInterest={handleInterest} selectedInterest={interest} onOpenCalendar={openAudit} />
-            : <ContentBlock key={block.id} lang={lang} type={block.type} content={content} />;
+            : <ContentBlock key={block.id} first={index === 0} lang={lang} type={block.type} content={content} />;
         }) : article || site?.kind === 'articleIndex' ? (
-          <Articles article={article} articles={site.articles} lang={lang} />
+          <Articles article={article} articles={site.articles} meta={site.meta} lang={lang} />
         ) : (
           <section className="section-container pt-32 pb-20">
             <h1 className="font-heading text-4xl">{!site ? 'Loading…' : site.unavailable ? 'Content unavailable' : 'Page not found'}</h1>
@@ -128,10 +157,11 @@ export default function CmsApp() {
           </section>
         )}
       </main>
-      <Footer t={t} onOpenPrivacy={() => setLegal('privacy')} onOpenTerms={() => setLegal('terms')} />
+      <Footer t={t} onOpenAudit={openAudit} onOpenPrivacy={() => setLegal('privacy')} onOpenTerms={() => setLegal('terms')} />
       <AuditCalendarModal isOpen={calendar} onClose={() => setCalendar(false)} content={settings.auditCalendar} />
       <LegalModal isOpen={Boolean(legal)} type={legal} onClose={() => setLegal(null)} content={settings.legal} />
       <CookieBanner onOpenPrivacy={() => setLegal('privacy')} content={settings.cookies} />
+      <WhatsAppButton number={settings.whatsapp} lang={lang} />
     </div>
   );
 }

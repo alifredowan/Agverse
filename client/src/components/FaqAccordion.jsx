@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HelpCircle, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export default function FaqAccordion({ t }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -18,10 +18,6 @@ export default function FaqAccordion({ t }) {
       <div className="section-container max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B3D2E] dark:text-[#8BC34A] mb-3">
-            <HelpCircle className="w-4 h-4 text-[#8BC34A]" />
-            <span>{t.faq.title}</span>
-          </div>
           <h2
             id="faq-heading"
             className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#14201B] dark:text-white tracking-tight"
@@ -32,6 +28,16 @@ export default function FaqAccordion({ t }) {
             {t.faq.subtitle}
           </p>
         </div>
+
+        <script
+          type="application/ld+json"
+          // Lets search engines show these questions as rich results.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: t.faq.items.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+          }).replace(/</g, '\\u003c') }}
+        />
 
         {/* Accordion List */}
         <div className="flex flex-col gap-4">

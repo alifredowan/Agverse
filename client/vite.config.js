@@ -14,6 +14,7 @@ export default defineConfig({
       '/admin': { ...laravelProxy },
       '/cms-media': { ...laravelProxy },
       '/cms-editor.js': { ...laravelProxy },
+      '/sitemap.xml': { ...laravelProxy },
     }
   }
 });

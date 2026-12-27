@@ -2,6 +2,7 @@ const data = window.cms;
 const offline = { audits: data.audits === null, messages: data.messages === null };
 data.audits ??= [];
 data.messages ??= [];
+const isAdmin = data.account.role === 'admin';
 const entries = data.entries;
 const files = data.files;
 const csrf = document.querySelector('meta[name=csrf-token]').content;
@@ -206,6 +207,9 @@ function route() {
     view.replaceChildren();
     window.scrollTo(0, 0);
 
+    if (!isAdmin && ['audits', 'messages', 'settings', 'users'].includes(name)) return missing('Only admins can open this', 'Ask an admin if you need access.');
+    if (name === 'users') return team();
+    if (name === 'security') return security();
     if (name === 'pages') return contentList('page');
     if (name === 'articles') return contentList('article');
     if (name === 'audits') return inbox('audits');
@@ -247,21 +251,23 @@ function dashboard() {
 
     view.append(
         h('div', { class: 'page-head' },
-            h('div', {}, h('h1', { text: 'Dashboard' }), h('p', { text: 'Website content and incoming requests at a glance.' })),
+            h('div', {}, h('h1', { text: 'Dashboard' }), h('p', { text: isAdmin ? 'Website content and incoming requests at a glance.' : 'Website content at a glance.' })),
             h('div', { class: 'actions' },
                 h('a', { class: 'btn', href: '#/new/page' }, icon('plus', 'ic-sm'), 'New page'),
                 h('a', { class: 'btn primary', href: '#/new/article' }, icon('plus', 'ic-sm'), 'New article'))),
         h('div', { class: 'card strip' },
             stripCell('#/pages', 'page', 'Pages', pages.length, drafts(pages) ? [h('b', { text: plural(drafts(pages), 'draft') })] : ['All published']),
             stripCell('#/articles', 'article', 'Articles', articles.length, articles.length ? (drafts(articles) ? [h('b', { text: plural(drafts(articles), 'draft') })] : ['All published']) : ['None written yet']),
-            stripCell('#/audits', 'sprout', 'Audit requests', offline.audits ? '—' : data.audits.length, offline.audits ? ['Database offline'] : pending ? [h('b', { text: `${pending} awaiting reply` })] : ['Nothing waiting']),
-            stripCell('#/messages', 'mail', 'Messages', offline.messages ? '—' : data.messages.length, offline.messages ? ['Database offline'] : fresh ? [h('b', { text: `${fresh} awaiting reply` })] : ['Nothing waiting'])),
+            ...(!isAdmin ? [] : [stripCell('#/audits', 'sprout', 'Audit requests', offline.audits ? '—' : data.audits.length, offline.audits ? ['Database offline'] : pending ? [h('b', { text: `${pending} awaiting reply` })] : ['Nothing waiting']),
+            stripCell('#/messages', 'mail', 'Messages', offline.messages ? '—' : data.messages.length, offline.messages ? ['Database offline'] : fresh ? [h('b', { text: `${fresh} awaiting reply` })] : ['Nothing waiting'])])),
     );
 
     const recent = [...entries].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at)).slice(0, 6);
     const recentCard = h('section', { class: 'card' },
         h('div', { class: 'card-head' }, h('h2', { text: 'Recently edited' }), h('a', { href: '#/pages', text: 'All pages' })),
         recent.length ? contentTable(recent, { compact: true }) : h('div', { class: 'empty' }, h('p', { text: 'Nothing edited yet.' })));
+
+    if (!isAdmin) { view.append(recentCard); return; }
 
     const latest = data.audits.slice(0, 6);
     const auditCard = h('section', { class: 'card' },
@@ -399,7 +405,7 @@ function inbox(kind) {
     const tabs = h('div', { class: 'stage-tabs', role: 'tablist', 'aria-label': 'Filter by stage' });
     const search = h('input', { type: 'search', placeholder: audits ? 'Search name, farm, reference…' : 'Search name, email, message…', 'aria-label': 'Search ' + label.toLowerCase(), oninput: (e) => { state.query = e.target.value.trim().toLowerCase(); draw(); } });
     view.append(h('div', { class: 'inbox' },
-        h('section', { class: 'card' }, tabs, h('div', { class: 'toolbar' }, h('label', { class: 'search' }, icon('search'), search), tally), body),
+        h('section', { class: 'card' }, tabs, h('div', { class: 'toolbar' }, h('label', { class: 'search' }, icon('search'), search), tally, h('a', { class: 'btn', href: '/admin/leads/' + kind + '.csv', download: '', text: 'Export CSV' })), body),
         detail));
     bindSearchShortcut(search);
 
@@ -473,7 +479,7 @@ function inbox(kind) {
 
         const phone = item.phone ? item.phone.replace(/[^\d+]/g, '') : '';
         const rows = audits
-            ? [['Reference', h('span', { class: 'path', text: item.reference_id })], ['Farm', item.farm_name], ['Location', item.location], ['Farm size', item.farm_size], ['Interested in', item.interest], ['Email', h('a', { href: 'mailto:' + item.email, text: item.email })], ['Phone / WhatsApp', phone ? h('a', { href: 'tel:' + phone, text: item.phone }) : '—'], ['Their notes', item.notes ? h('div', { class: 'msg', text: item.notes }) : h('span', { class: 'muted', text: 'No notes left.' })]]
+            ? [['Reference', h('span', { class: 'path', text: item.reference_id })], ['Farm', item.farm_name], ['Location', item.location], ['Farm size', item.farm_size], ['Interested in', item.interest], ...(item.preferred_date ? [['Requested call', String(item.preferred_date).slice(0, 10) + ' at ' + item.preferred_time + ' (GST)']] : []), ['Email', h('a', { href: 'mailto:' + item.email, text: item.email })], ['Phone / WhatsApp', phone ? h('a', { href: 'tel:' + phone, text: item.phone }) : '—'], ['Their notes', item.notes ? h('div', { class: 'msg', text: item.notes }) : h('span', { class: 'muted', text: 'No notes left.' })]]
             : [['Email', h('a', { href: 'mailto:' + item.email, text: item.email })], ['Phone', phone ? h('a', { href: 'tel:' + phone, text: item.phone }) : '—'], ['Company', item.company || '—'], ['Interested in', item.interest], ['Message', h('div', { class: 'msg', text: item.message })], ['Submission ID', h('span', { class: 'path', text: item.submission_id })]];
         const subject = encodeURIComponent(audits ? `Your AGverse farm tech audit (${item.reference_id})` : 'Re: your message to AGverse');
 
@@ -598,7 +604,50 @@ function drawSide() {
         address.append(bodyNode);
         cards.push(address);
     }
+    if (current.id) cards.push(historyCard(current));
     ui.side.replaceChildren(...cards);
+}
+
+const REVISION_NAMES = { original: 'Original', save: 'Draft saved', publish: 'Published', unpublish: 'Unpublished', restore: 'Restored' };
+
+function historyCard(current) {
+    const list = h('div', { class: 'card-body' });
+    const load = async () => {
+        list.replaceChildren(h('p', { class: 'muted', text: 'Loading…' }));
+        try {
+            const response = await fetch(`/admin/entries/${current.id}/revisions`, { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error('Could not load the history.');
+            const revisions = await response.json();
+            if (!revisions.length) { list.replaceChildren(h('p', { class: 'muted', text: 'Versions appear here after the next save.' })); return; }
+            list.replaceChildren(...revisions.map((revision, index) => h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.4rem 0' },
+                h('span', {}, h('span', { text: REVISION_NAMES[revision.action] || revision.action }), h('small', { class: 'muted num', style: 'display:block', text: when(revision.created_at, true) + (revision.by ? ' · ' + revision.by : '') })),
+                index === 0 ? h('small', { class: 'muted', text: 'Latest' }) : h('button', { class: 'btn sm', type: 'button', onclick: () => restoreRevision(revision) }, 'Restore'))));
+        } catch (error) {
+            list.replaceChildren(h('p', { class: 'muted', text: error.message }));
+        }
+    };
+    const details = h('details', { class: 'card', 'aria-label': 'Version history' }, h('summary', { class: 'card-head', style: 'cursor:pointer' }, h('h2', { text: 'Version history' })), list);
+    details.addEventListener('toggle', () => { if (details.open) load(); });
+    return details;
+}
+
+async function restoreRevision(revision) {
+    const current = state.current;
+    if (state.busy || !confirm('Restore this version as the draft?' + (state.dirty ? ' Your unsaved changes will be lost.' : '') + ' The live site stays the same until you publish.')) return;
+    state.busy = true;
+    try {
+        const updated = await request(`/admin/entries/${current.id}/revisions/${revision.id}/restore`, {});
+        entries[entries.findIndex((entry) => entry.id === updated.id)] = updated;
+        state.current = prepare(updated);
+        setDirty(false);
+        drawSide();
+        drawMain();
+        tell('Version restored as a draft. Publish to put it live.');
+    } catch (error) {
+        tell(error.message, true);
+    } finally {
+        state.busy = false;
+    }
 }
 
 function drawMain() {
@@ -768,6 +817,20 @@ function mediaPicker(obj, key, input) {
     choices.addEventListener('focus', fill);
     choices.addEventListener('change', () => { if (!choices.value) return; input.value = choices.value; input.dispatchEvent(new Event('input')); });
     const clear = h('button', { class: 'btn sm', type: 'button', onclick: () => { input.value = ''; choices.value = ''; input.dispatchEvent(new Event('input')); } }, 'Clear');
+    const remove = h('button', { class: 'btn sm ghost danger', type: 'button', onclick: async () => {
+        const url = String(obj[key] ?? '');
+        if (!url.startsWith('/cms-media/')) { tell('Only uploaded files can be deleted.', true); return; }
+        if (!confirm('Delete this uploaded file for good? Files still used by any page are kept.')) return;
+        try {
+            await request('/admin/media/delete', { name: url.split('/').at(-1) });
+            files.splice(files.indexOf(url), 1);
+            clear.click();
+            fill();
+            tell('File deleted.');
+        } catch (error) {
+            tell(error.message, true);
+        }
+    } }, 'Delete file');
 
     const show = () => {
         preview.replaceChildren();
@@ -800,7 +863,7 @@ function mediaPicker(obj, key, input) {
             label.textContent = video ? 'Drop an MP4 here or click to upload (max 50 MB)' : 'Drop an image here or click to upload';
         }
     });
-    return h('div', { class: 'media-card' }, preview, h('div', { class: 'media-controls' }, drop, h('div', { class: 'media-row' }, choices, clear)));
+    return h('div', { class: 'media-card' }, preview, h('div', { class: 'media-controls' }, drop, h('div', { class: 'media-row' }, choices, clear, isAdmin ? remove : null)));
 }
 
 function sectionsCard() {
@@ -923,6 +986,133 @@ async function previewDraft() {
     if ((state.dirty || !current.id) && !(await save('save'))) return;
     const path = current.kind === 'article' ? '/articles/' + current.slug : current.slug === 'home' ? '/' : '/' + current.slug;
     window.open(path + '?preview=1', '_blank', 'noopener');
+}
+
+/* ---------- Team and account ---------- */
+
+function pageHead(title, note) {
+    return h('div', { class: 'page-head' }, h('div', {}, h('h1', { text: title }), h('p', { text: note })));
+}
+
+/* A small form that shows its own success or error line. */
+function accountForm(fields, label, submit, danger = false) {
+    const status = h('p', { class: 'status-line muted', role: 'status', 'aria-live': 'polite' });
+    const button = h('button', { class: 'btn ' + (danger ? 'ghost danger' : 'primary'), type: 'submit', text: label });
+    return h('form', { style: 'display:grid;gap:0.9rem;max-width:26rem', onsubmit: async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        button.disabled = true;
+        status.textContent = '';
+        try {
+            const message = await submit(Object.fromEntries(new FormData(form)));
+            if (message) { status.className = 'status-line muted'; status.textContent = message; form.reset(); }
+        } catch (error) {
+            status.className = 'status-line error';
+            status.textContent = error.message;
+        } finally {
+            button.disabled = false;
+        }
+    } }, ...fields, h('div', {}, button), status);
+}
+
+function input(label, attrs, note) {
+    return h('label', { class: 'field' }, h('span', { text: label }), h('input', { required: true, ...attrs }), note ? h('small', { text: note }) : null);
+}
+
+function secretBox(text) {
+    return h('pre', { class: 'num', style: 'margin:0;padding:0.85rem;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all', text });
+}
+
+function security() {
+    setNav('security');
+    setCrumbs(['Dashboard', '#/dashboard'], ['Account security']);
+    const twoFactor = h('div', {});
+    const password = () => input('Your password', { name: 'password', type: 'password', autocomplete: 'current-password' });
+
+    const draw = () => {
+        if (data.account.two_factor) {
+            twoFactor.replaceChildren(card('Two-step sign-in', 'On. Signing in needs your password and a code from your phone.', accountForm([password()], 'Turn off', async (values) => {
+                await request('/admin/account/two-factor/disable', values);
+                data.account.two_factor = false;
+                draw();
+            }, true)));
+            return;
+        }
+        twoFactor.replaceChildren(card('Two-step sign-in', 'Off. Turn it on to protect this account even if the password leaks.', accountForm([password()], 'Set up', async (values) => {
+            scan(await request('/admin/account/two-factor', values));
+        })));
+    };
+    const scan = (setup) => twoFactor.replaceChildren(card('Two-step sign-in', 'Scan this with Google Authenticator, Microsoft Authenticator or a similar app.',
+        h('img', { src: setup.qr, alt: 'QR code for your authenticator app', width: '220', height: '220', style: 'display:block;border-radius:6px;background:#fff' }),
+        h('p', { class: 'muted', style: 'margin:0.9rem 0 0.4rem', text: "Can't scan it? Type this key into the app:" }), secretBox(setup.secret), h('div', { style: 'height:1rem' }),
+        accountForm([input('6-digit code from the app', { name: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7' })], 'Turn on', async (values) => {
+            const result = await request('/admin/account/two-factor/confirm', values);
+            data.account.two_factor = true;
+            twoFactor.replaceChildren(card('Save your recovery codes', 'Each code signs you in once if you lose your phone. They are not shown again.',
+                secretBox(result.recovery_codes.join('\n')), h('div', { style: 'height:1rem' }),
+                h('button', { class: 'btn primary', type: 'button', onclick: draw }, 'I have saved them')));
+        })));
+    draw();
+
+    view.append(pageHead('Account security', data.adminEmail || 'Your password and two-step sign-in.'), twoFactor,
+        card('Password', 'Changing it signs you out on every other device.', accountForm([
+            input('Current password', { name: 'current_password', type: 'password', autocomplete: 'current-password' }),
+            input('New password', { name: 'password', type: 'password', autocomplete: 'new-password', minlength: '12', maxlength: '72' }, 'At least 12 characters.'),
+        ], 'Change password', async (values) => (await request('/admin/account/password', values)).message)));
+    view.lastElementChild.style.marginTop = '1rem';
+}
+
+const ROLE_NAMES = { admin: 'Admin', editor: 'Editor' };
+
+function team() {
+    setNav('users');
+    setCrumbs(['Dashboard', '#/dashboard'], ['Team']);
+    const list = h('div', {}, h('div', { class: 'card-body muted', text: 'Loading…' }));
+    const created = h('div', { 'aria-live': 'polite' });
+    let users = [];
+    const roleSelect = (value, attrs = {}) => {
+        const select = h('select', attrs, Object.entries(ROLE_NAMES).map(([key, label]) => h('option', { value: key, text: label, selected: key === value ? 'selected' : null })));
+        return select;
+    };
+    const act = async (question, path, body, done) => {
+        if (question && !confirm(question)) return draw();
+        try { done(await request(path, body)); } catch (error) { alert(error.message); }
+        draw();
+    };
+    const replace = (user) => { users = users.map((item) => (item.id === user.id ? user : item)); };
+
+    const draw = () => list.replaceChildren(h('div', { class: 'table-wrap' }, h('table', { class: 'data' },
+        h('thead', {}, h('tr', {}, ['Person', 'Role', 'Two-step sign-in', 'Actions'].map((text) => h('th', { text })))),
+        h('tbody', {}, users.map((user) => {
+            const self = user.id === data.account.id;
+            return h('tr', { style: 'cursor:default' },
+                h('td', {}, h('span', { class: 'name', text: user.name + (self ? ' (you)' : '') }), h('span', { class: 'sub', text: user.email })),
+                h('td', {}, self ? ROLE_NAMES[user.role] : roleSelect(user.role, { 'aria-label': 'Role of ' + user.email, onchange: (event) =>
+                    act(`Make ${user.email} ${event.target.value === 'admin' ? 'an admin? Admins see customer details and can manage the team.' : 'an editor? They lose access to customer requests and site settings.'}`, `/admin/users/${user.id}/role`, { role: event.target.value }, replace) })),
+                h('td', {}, badge(user.two_factor ? 'On' : 'Off', user.two_factor ? 'ok' : 'warn')),
+                h('td', {}, self ? h('a', { href: '#/security', text: 'Account security' }) : h('div', { style: 'display:flex;flex-wrap:wrap;gap:0.4rem' },
+                    user.two_factor ? h('button', { class: 'btn sm', type: 'button', onclick: () => act(`Turn off two-step sign-in for ${user.email}? Do this only if they lost their phone.`, `/admin/users/${user.id}/reset-two-factor`, {}, replace) }, 'Reset 2FA') : null,
+                    h('button', { class: 'btn sm ghost danger', type: 'button', onclick: () => act(`Remove ${user.email}? They are signed out at once.`, `/admin/users/${user.id}/delete`, {}, () => { users = users.filter((item) => item.id !== user.id); }) }, 'Remove'))));
+        })))));
+
+    view.append(pageHead('Team', 'Admins can do everything. Editors work on pages, articles and images, and never see customer requests.'),
+        h('section', { class: 'card' }, list),
+        card('Add a person', 'A temporary password is created for you to pass on.', accountForm([
+            input('Name', { name: 'name', maxlength: '255', autocomplete: 'off' }),
+            input('Email', { name: 'email', type: 'email', maxlength: '255', autocomplete: 'off' }),
+            h('label', { class: 'field' }, h('span', { text: 'Role' }), roleSelect('editor', { name: 'role' })),
+        ], 'Add person', async (values) => {
+            const result = await request('/admin/users', values);
+            users = [...users, result.user];
+            draw();
+            created.replaceChildren(h('p', { style: 'margin:0.75rem 0 0.4rem', text: `Temporary password for ${result.user.email}. It is shown only now; ask them to change it under Account security.` }), secretBox(result.password));
+            return 'Added.';
+        }), created));
+
+    fetch('/admin/users', { headers: { Accept: 'application/json' } })
+        .then((response) => { if (!response.ok) throw new Error(); return response.json(); })
+        .then((loaded) => { users = loaded; draw(); })
+        .catch(() => list.replaceChildren(h('div', { class: 'empty' }, h('p', { text: 'Could not load the team. Reload the page to try again.' }))));
 }
 
 /* ---------- Start ---------- */

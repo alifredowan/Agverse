@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Target, BarChart3, Zap, ArrowUpRight } from 'lucide-react';
+import { Target, BarChart3, Zap } from 'lucide-react';
 
 function Counter({ targetValue, duration = 2 }) {
   const [count, setCount] = useState(0);
@@ -53,15 +53,6 @@ export default function About({ t }) {
       <div className="section-container">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-block text-xs font-bold uppercase tracking-wider text-[#0B3D2E] dark:text-[#8BC34A] mb-3"
-          >
-            {t.about.title}
-          </motion.div>
           <motion.h2
             id="about-heading"
             initial={{ opacity: 0, y: 20 }}
@@ -108,10 +99,6 @@ export default function About({ t }) {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-xs font-semibold text-[#0B3D2E] dark:text-[#8BC34A]">
-                  <span>Pillar 0{idx + 1}</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
               </motion.div>
             ))}
           </div>
@@ -126,10 +113,6 @@ export default function About({ t }) {
           >
             {/* Background Accent Graphics */}
             <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-[#8BC34A]/10 blur-2xl pointer-events-none" />
-            <div className="absolute top-4 right-4 text-xs font-mono uppercase tracking-widest text-[#8BC34A]/70 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
-              {t.about.benchmark}
-            </div>
-
             <div>
               <div className="text-xs uppercase font-semibold text-[#8BC34A] tracking-wider mb-4">
                 {t.about.acceleration}

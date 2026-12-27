@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { safeLink } from './CmsMedia';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, X, CheckCircle2, Cpu, Bot, Plane, Layers } from 'lucide-react';
+import { ArrowRight, X, CheckCircle2, Cpu, Bot, Plane } from 'lucide-react';
 
 export default function Technology({ t }) {
   const [activeModalItem, setActiveModalItem] = useState(null);
@@ -24,17 +24,7 @@ export default function Technology({ t }) {
 
       <div className="section-container relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-20 text-center mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#8BC34A] text-xs font-semibold uppercase tracking-wider mb-4"
-          >
-            <Layers className="w-3.5 h-3.5 text-[#8BC34A]" />
-            <span>{t.technology.title}</span>
-          </motion.div>
+        <div className="max-w-3xl mb-16">
           <motion.h2
             id="tech-heading"
             initial={{ opacity: 0, y: 20 }}
@@ -50,14 +40,14 @@ export default function Technology({ t }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-4 text-base sm:text-lg text-white/70 max-w-2xl mx-auto leading-relaxed"
+            className="mt-4 text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed"
           >
             {t.technology.subtitle}
           </motion.p>
         </div>
 
         {/* 3 Alternating Image/Text Rows */}
-        <div className="flex flex-col gap-24 lg:gap-32">
+        <div className="flex flex-col gap-16 lg:gap-24">
           {t.technology.items.map((item, index) => {
             const isReversed = index % 2 === 1;
 
@@ -83,13 +73,6 @@ export default function Technology({ t }) {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#14201B]/80 via-transparent to-transparent opacity-60" />
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white/80 bg-black/40 backdrop-blur-md px-4 py-2 rounded-lg border border-white/10">
-                      <span className="font-mono uppercase tracking-wider text-[#8BC34A]">
-                        {t.technology.systemLayer} 0{index + 1}
-                      </span>
-                      <span>{t.technology.fieldSpec}</span>
-                    </div>
                   </div>
                 </motion.div>
 
@@ -107,10 +90,6 @@ export default function Technology({ t }) {
                     {icons[index]}
                   </div>
 
-                  <span className="text-xs font-mono font-bold tracking-widest text-[#8BC34A] uppercase mb-2">
-                    0{index + 1} · Architecture
-                  </span>
-
                   <h3 className="font-heading font-extrabold text-2xl sm:text-4xl text-white tracking-tight mb-4">
                     {item.title}
                   </h3>
@@ -120,13 +99,14 @@ export default function Technology({ t }) {
                   </p>
 
                   <div>
-                    <button
-                      onClick={() => setActiveModalItem(item)}
+                    <a
+                      href={safeLink(t.link(item.href), '#technology')}
+                      onClick={(event) => { if (!safeLink(item.href)) { event.preventDefault(); setActiveModalItem(item); } }}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-[#8BC34A] hover:text-[#9CCC65] transition-all group py-1 border-b border-[#8BC34A]/40 hover:border-[#8BC34A]"
                     >
                       <span>{t.technology.learnMore}</span>
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </button>
+                    </a>
                   </div>
                 </motion.div>
               </div>

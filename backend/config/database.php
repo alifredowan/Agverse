@@ -19,7 +19,7 @@ return [
 
     'default' => env('DB_CONNECTION', 'pgsql'),
 
-    'leads_connection' => env('LEADS_DB_CONNECTION', 'mysql'),
+    'leads_connection' => env('LEADS_DB_CONNECTION', env('DB_CONNECTION', 'sqlite')),
 
     /*
     |--------------------------------------------------------------------------

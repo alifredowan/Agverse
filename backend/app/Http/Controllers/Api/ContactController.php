@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactSubmission;
+use App\Support\LeadNotifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -33,7 +34,10 @@ class ContactController extends Controller
         $validator = Validator::make($request->all(), [
             'fullName' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'message' => ['required', 'string'],
+            'phone' => ['nullable', 'string', 'max:100'],
+            'company' => ['nullable', 'string', 'max:255'],
+            'interest' => ['nullable', 'string', 'max:100'],
+            'message' => ['required', 'string', 'max:5000'],
         ], [
             'fullName.required' => 'Full name is required.',
             'email.required' => 'Email address is required.',
@@ -49,9 +53,10 @@ class ContactController extends Controller
             ], 400);
         }
 
-        $submissionId = 'AGV-CNT-' . strtoupper(base_convert((string) now()->getTimestampMs(), 10, 36));
+        $submissionId = LeadNotifier::reference(ContactSubmission::class, 'submission_id',
+            fn () => 'AGV-CNT-'.strtoupper(base_convert((string) now()->getTimestampMs(), 10, 36)).random_int(10, 99));
 
-        ContactSubmission::create([
+        $submission = ContactSubmission::create([
             'submission_id' => $submissionId,
             'full_name' => trim((string) $request->input('fullName')),
             'email' => trim((string) $request->input('email')),
@@ -63,6 +68,8 @@ class ContactController extends Controller
             'user_agent' => (string) $request->userAgent(),
             'status' => 'new',
         ]);
+
+        LeadNotifier::notify($submission, 'message');
 
         return response()->json([
             'success' => true,

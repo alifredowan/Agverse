@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, CheckCircle2, AlertCircle, Loader2, Calendar, ShieldCheck, ArrowRight } from 'lucide-react';
+import { track } from '../lib/analytics';
 
 export default function Contact({ t, selectedInterest, onOpenCalendar }) {
   const [formData, setFormData] = useState({
@@ -77,6 +78,7 @@ export default function Contact({ t, selectedInterest, onOpenCalendar }) {
 
       if (response.ok && data.success) {
         setIsSuccess(true);
+        track('generate_lead', { form: 'contact' });
         setSubmissionId(data.submissionId || `AGV-${Date.now().toString(36).toUpperCase()}`);
         setFormData({
           fullName: '',

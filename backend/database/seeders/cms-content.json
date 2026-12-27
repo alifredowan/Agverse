@@ -103,7 +103,7 @@
         },
         "technology": {
           "title": "Our Technology",
-          "subtitle": "Dark charcoal architecture powering autonomous field execution around the clock.",
+          "subtitle": "AI, robotics and drones working as one system — monitoring, deciding and acting in the field around the clock.",
           "learnMore": "Learn more",
           "modalTitle": "Technical Overview",
           "modalClose": "Close",
@@ -118,31 +118,34 @@
                 "Dynamic micro-irrigation automated every 15 minutes matching evapotranspiration curves.",
                 "Precision harvest yield forecasting with 98.4% verified historical accuracy."
               ],
-              "alt": "AI & Machine Learning"
+              "alt": "AI & Machine Learning",
+              "href": "/ai-machine-learning"
             },
             {
               "id": "robotics",
               "title": "Autonomous Robotics",
               "description": "Solar-powered robots for planting, mechanical weeding and harvesting, working 24/7 without diesel emissions under extreme desert heat.",
-              "image": "/images/robotics-field.jpg",
+              "image": "/assets/AI-brain-2.jpeg",
               "bullets": [
                 "Zero-emission solar drive with autonomous inductive charging stations for 24/7 continuity.",
                 "Non-chemical precision laser & mechanical weeding, eliminating synthetic herbicide dependence.",
                 "Tender-touch robotic arm end-effectors calibrated for fragile fruit and date harvesting."
               ],
-              "alt": "Autonomous Robotics"
+              "alt": "Autonomous Robotics",
+              "href": "/autonomous-robotics"
             },
             {
               "id": "drones",
               "title": "Advanced Drone Fleet",
               "description": "Multi-spectral sensors that map thousands of hectares and detect moisture stress, nutrient deficiency and pests early.",
-              "image": "/images/drone-fleet.jpg",
+              "image": "/assets/AI-brain-3.jpeg",
               "bullets": [
                 "6-band multispectral radiometric sensors resolving ground detail down to 1.2 cm per pixel.",
                 "Weatherproof autonomous launch hives capable of operating in 48°C ambient conditions.",
                 "Cloud orthomosaic synthesis generating NDVI vegetation heatmaps within 30 minutes."
               ],
-              "alt": "Advanced Drone Fleet"
+              "alt": "Advanced Drone Fleet",
+              "href": "/drone-fleet"
             }
           ],
           "systemLayer": "System Layer",
@@ -298,12 +301,14 @@
             {
               "farm": "Al Ain Desert Date Palm Pilot",
               "metric": "-84% Water Waste",
-              "detail": "Converted 320 hectares of desert date cultivation to closed-loop autonomous irrigation."
+              "detail": "Converted 320 hectares of desert date cultivation to closed-loop autonomous irrigation.",
+              "proof": ""
             },
             {
               "farm": "Ras Al Khaimah Controlled Citadel",
               "metric": "+28% Harvest Yield",
-              "detail": "Autonomous drone scouting and robotic laser weeding eliminated 100% of chemical herbicide runoff."
+              "detail": "Autonomous drone scouting and robotic laser weeding eliminated 100% of chemical herbicide runoff.",
+              "proof": ""
             }
           ],
           "verified": "Verified",
@@ -312,19 +317,23 @@
           "certifications": [
             {
               "label": "UAE National Food Security Strategy 2051",
-              "sub": "Technology Alignment"
+              "sub": "Technology Alignment",
+              "proof": ""
             },
             {
               "label": "Global G.A.P. Compliant",
-              "sub": "Farm Traceability Standard"
+              "sub": "Farm Traceability Standard",
+              "proof": ""
             },
             {
               "label": "ISO 14001 Certified",
-              "sub": "Environmental Management"
+              "sub": "Environmental Management",
+              "proof": ""
             },
             {
               "label": "Solar Impulse Efficient Solution",
-              "sub": "Clean Tech Endorsement"
+              "sub": "Clean Tech Endorsement",
+              "proof": ""
             }
           ]
         },
@@ -454,31 +463,34 @@
                 "أتمتة الري الديناميكي كل 15 دقيقة وفق معدلات التبخر ونتح النبات.",
                 "توقع دقيق لكتلة الحصاد بنسبة دقة بلغت 98.4٪ في التجارب الميدانية."
               ],
-              "alt": "الذكاء الاصطناعي وتعلم الآلة"
+              "alt": "الذكاء الاصطناعي وتعلم الآلة",
+              "href": "/ai-machine-learning"
             },
             {
               "id": "robotics",
               "title": "الروبوتات الحقلية المستقلة",
               "description": "روبوتات تعمل بالطاقة الشمسية 24/7 للبذر ومكافحة الأعشاب ميكانيكياً والحصاد دون أي انبعاثات وقود.",
-              "image": "/images/robotics-field.jpg",
+              "image": "/assets/AI-brain-2.jpeg",
               "bullets": [
                 "محركات شمسية خالية من الانبعاثات مع محطات شحن استقرائي ذاتية.",
                 "مكافحة دقيقة للأعشاب بالليزر الميكانيكي مما يلغي استخدام مبيدات الأعشاب.",
                 "أذرع روبوتية لطيفة ومحايدة مخصصة لحصاد التمور والفواكه الرقيقة دون إتلافها."
               ],
-              "alt": "الروبوتات الحقلية المستقلة"
+              "alt": "الروبوتات الحقلية المستقلة",
+              "href": "/autonomous-robotics"
             },
             {
               "id": "drones",
               "title": "أسطول الطائرات المسيرة المتقدم",
               "description": "مستشعرات متعددة الأطياف تمسح مساحات شاسعة وتكشف الإجهاد المائي ونقص المغذيات مبكراً بدقة عالية.",
-              "image": "/images/drone-fleet.jpg",
+              "image": "/assets/AI-brain-3.jpeg",
               "bullets": [
                 "مستشعرات طيفية بست نطاقات ترصد تفاصيل الأرض بدقة 1.2 سم لكل بكسل.",
                 "خلايا إطلاق هبوط ذاتية مقاومة للعوامل الجوية وتعمل حتى حرارة 48 درجة مئوية.",
                 "معالجة سحابية فورية لخرائط إجهاد النبات (NDVI) خلال 30 دقيقة فقط من الإقلاع."
               ],
-              "alt": "أسطول الطائرات المسيرة المتقدم"
+              "alt": "أسطول الطائرات المسيرة المتقدم",
+              "href": "/drone-fleet"
             }
           ],
           "systemLayer": "System Layer",
@@ -634,12 +646,14 @@
             {
               "farm": "مشروع مزارع نخيل العين الصحراوية",
               "metric": "-84% هدر مائي",
-              "detail": "تحويل 320 هكتاراً من زراعة النخيل إلى الري الذاتي المغلق."
+              "detail": "تحويل 320 هكتاراً من زراعة النخيل إلى الري الذاتي المغلق.",
+              "proof": ""
             },
             {
               "farm": "مشروع البيوت المحمية برأس الخيمة",
               "metric": "+28% زيادة إنتاج",
-              "detail": "المسح المستمر بالدرونز والإزالة الميكانيكية للأعشاب منعا أي تسرب كيميائي للمياه الجوفية."
+              "detail": "المسح المستمر بالدرونز والإزالة الميكانيكية للأعشاب منعا أي تسرب كيميائي للمياه الجوفية.",
+              "proof": ""
             }
           ],
           "verified": "Verified",
@@ -648,19 +662,23 @@
           "certifications": [
             {
               "label": "UAE National Food Security Strategy 2051",
-              "sub": "Technology Alignment"
+              "sub": "Technology Alignment",
+              "proof": ""
             },
             {
               "label": "Global G.A.P. Compliant",
-              "sub": "Farm Traceability Standard"
+              "sub": "Farm Traceability Standard",
+              "proof": ""
             },
             {
               "label": "ISO 14001 Certified",
-              "sub": "Environmental Management"
+              "sub": "Environmental Management",
+              "proof": ""
             },
             {
               "label": "Solar Impulse Efficient Solution",
-              "sub": "Clean Tech Endorsement"
+              "sub": "Clean Tech Endorsement",
+              "proof": ""
             }
           ]
         },
@@ -784,7 +802,7 @@
         ],
         "title": "Schedule Farm Tech Audit Call",
         "confirmed": "Discovery Call Confirmed!",
-        "confirmation": "We have reserved {time} on {date} (GST Dubai Time). A calendar invitation with Google Meet link has been sent to {email}.",
+        "confirmation": "We have reserved {time} on {date} (GST Dubai Time). A confirmation email with a calendar invitation has been sent to {email}.",
         "done": "Done",
         "dateLabel": "Select Date (Gulf Standard Time)",
         "timeLabel": "Select Time Slot (30 Mins)",
@@ -797,6 +815,8 @@
       "brand": "AGverse",
       "logo": "",
       "logoAlt": "AGverse",
+      "whatsapp": "",
+      "analyticsId": "",
       "seoTitle": "AGverse — The Intelligence of the Earth",
       "seoDescription": "AI, robotics and drones working together to grow more food with zero waste.",
       "nav": {
@@ -847,38 +867,59 @@
         "privacy": "Privacy Policy",
         "terms": "Terms of Service",
         "cookies": "Cookie Settings",
-        "navigationLabel": "Navigation",
-        "backToTop": "Back to Top",
-        "links": [
+        "backToTop": "Back to top",
+        "groups": [
           {
-            "label": "About",
-            "href": "#about"
+            "title": "Technology",
+            "links": [
+              {
+                "label": "AI & Machine Learning",
+                "href": "/ai-machine-learning"
+              },
+              {
+                "label": "Autonomous Robotics",
+                "href": "/autonomous-robotics"
+              },
+              {
+                "label": "Advanced Drone Fleet",
+                "href": "/drone-fleet"
+              },
+              {
+                "label": "ROI Calculator",
+                "href": "#roi"
+              }
+            ]
           },
           {
-            "label": "Technology",
-            "href": "#technology"
-          },
-          {
-            "label": "Sustainability",
-            "href": "#sustainability"
-          },
-          {
-            "label": "ROI Calculator",
-            "href": "#roi"
-          },
-          {
-            "label": "Case Studies",
-            "href": "#case-studies"
-          },
-          {
-            "label": "FAQ",
-            "href": "#faq"
-          },
-          {
-            "label": "Contact us",
-            "href": "#contact"
+            "title": "Company",
+            "links": [
+              {
+                "label": "About",
+                "href": "#about"
+              },
+              {
+                "label": "Sustainability",
+                "href": "#sustainability"
+              },
+              {
+                "label": "Case Studies",
+                "href": "#case-studies"
+              },
+              {
+                "label": "FAQ",
+                "href": "#faq"
+              },
+              {
+                "label": "Articles",
+                "href": "/articles"
+              }
+            ]
           }
         ],
+        "contactTitle": "Talk to us",
+        "email": "hello@agverse.ae",
+        "phone": "+971 4 800 AGVERSE",
+        "callLabel": "Book a discovery call",
         "linkedin": "https://linkedin.com/company/agverse-tech",
         "x": "https://x.com/agverse_tech",
         "instagram": "https://instagram.com/agverse.ae",
@@ -936,7 +977,7 @@
         ],
         "title": "Schedule Farm Tech Audit Call",
         "confirmed": "Discovery Call Confirmed!",
-        "confirmation": "We have reserved {time} on {date} (GST Dubai Time). A calendar invitation with Google Meet link has been sent to {email}.",
+        "confirmation": "We have reserved {time} on {date} (GST Dubai Time). A confirmation email with a calendar invitation has been sent to {email}.",
         "done": "Done",
         "dateLabel": "Select Date (Gulf Standard Time)",
         "timeLabel": "Select Time Slot (30 Mins)",
@@ -949,6 +990,8 @@
       "brand": "AGverse",
       "logo": "",
       "logoAlt": "AGverse",
+      "whatsapp": "",
+      "analyticsId": "",
       "seoTitle": "AGverse — The Intelligence of the Earth",
       "seoDescription": "الذكاء الاصطناعي والروبوتات المستقلة والطائرات المسيرة معاً لإنتاج غذاء أكثر دون أي هدر.",
       "nav": {
@@ -999,38 +1042,59 @@
         "privacy": "سياسة الخصوصية",
         "terms": "شروط الخدمة",
         "cookies": "إعدادات ملفات تعريف الارتباط",
-        "navigationLabel": "Navigation",
-        "backToTop": "Back to Top",
-        "links": [
+        "backToTop": "العودة إلى الأعلى",
+        "groups": [
           {
-            "label": "عن المنظومة",
-            "href": "#about"
+            "title": "التقنيات",
+            "links": [
+              {
+                "label": "الذكاء الاصطناعي وتعلم الآلة",
+                "href": "/ai-machine-learning"
+              },
+              {
+                "label": "الروبوتات الحقلية المستقلة",
+                "href": "/autonomous-robotics"
+              },
+              {
+                "label": "أسطول الطائرات المسيرة المتقدم",
+                "href": "/drone-fleet"
+              },
+              {
+                "label": "حاسبة العائد",
+                "href": "#roi"
+              }
+            ]
           },
           {
-            "label": "التقنيات",
-            "href": "#technology"
-          },
-          {
-            "label": "الاستدامة",
-            "href": "#sustainability"
-          },
-          {
-            "label": "حاسبة العائد",
-            "href": "#roi"
-          },
-          {
-            "label": "المشاريع النموذجية",
-            "href": "#case-studies"
-          },
-          {
-            "label": "الأسئلة الشائعة",
-            "href": "#faq"
-          },
-          {
-            "label": "تواصل معنا",
-            "href": "#contact"
+            "title": "الشركة",
+            "links": [
+              {
+                "label": "عن المنظومة",
+                "href": "#about"
+              },
+              {
+                "label": "الاستدامة",
+                "href": "#sustainability"
+              },
+              {
+                "label": "المشاريع النموذجية",
+                "href": "#case-studies"
+              },
+              {
+                "label": "الأسئلة الشائعة",
+                "href": "#faq"
+              },
+              {
+                "label": "المقالات",
+                "href": "/articles"
+              }
+            ]
           }
         ],
+        "contactTitle": "تواصل معنا",
+        "email": "hello@agverse.ae",
+        "phone": "+971 4 800 AGVERSE",
+        "callLabel": "احجز مكالمة استكشافية",
         "linkedin": "https://linkedin.com/company/agverse-tech",
         "x": "https://x.com/agverse_tech",
         "instagram": "https://instagram.com/agverse.ae",

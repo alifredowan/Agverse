@@ -40,6 +40,9 @@ class CmsAdminSeeder extends Seeder
         )->validate();
 
         $user = User::firstOrCreate(['email' => $email], ['name' => 'CMS Admin', 'password' => $password]);
+        if ($user->wasRecentlyCreated) {
+            $user->forceFill(['role' => 'admin'])->save();
+        }
 
         if ($user->wasRecentlyCreated && $generated) {
             $this->command?->info('CMS admin email: '.$email);

@@ -1,8 +1,8 @@
 import React, { useState, useId } from 'react';
-import { motion } from 'framer-motion';
-import { Calculator, ArrowRight, Droplets, Clock, TrendingUp, DollarSign } from 'lucide-react';
+import RoiReportForm from './RoiReportForm';
+import { ArrowRight, Droplets, Clock, TrendingUp, DollarSign } from 'lucide-react';
 
-export default function RoiCalculator({ t, onSelectInterest }) {
+export default function RoiCalculator({ t, lang, onSelectInterest }) {
   const [hectares, setHectares] = useState(50);
   const [cropType, setCropType] = useState(t.roi.cropOptions[0].id);
   const [waterCost, setWaterCost] = useState(120000);
@@ -33,10 +33,6 @@ export default function RoiCalculator({ t, onSelectInterest }) {
       <div className="section-container">
         {/* Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B3D2E] dark:text-[#8BC34A] mb-3">
-            <Calculator className="w-4 h-4 text-[#8BC34A]" />
-            <span>{t.roi.title}</span>
-          </div>
           <h2
             id="roi-heading"
             className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#14201B] dark:text-white tracking-tight"
@@ -193,7 +189,9 @@ export default function RoiCalculator({ t, onSelectInterest }) {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <RoiReportForm lang={lang} hectares={hectares} cropId={selectedCrop.id} waterCost={waterCost} />
+
+            <div className="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
               <p className="text-xs text-white/70 max-w-sm">
                 {t.roi.assumptionsDetail}
               </p>

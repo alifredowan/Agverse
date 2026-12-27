@@ -21,10 +21,12 @@ class AuditRequest extends Model
         'farm_size',
         'interest',
         'notes',
+        'preferred_date',
+        'preferred_time',
         'status',
         'read_at',
         'admin_note',
     ];
 
-    protected $casts = ['read_at' => 'datetime'];
+    protected $casts = ['read_at' => 'datetime', 'preferred_date' => 'date:Y-m-d'];
 }

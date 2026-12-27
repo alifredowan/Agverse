@@ -32,8 +32,8 @@ export default function Hero({ t, lang, onSelectInterest }) {
           />
         </motion.div>
         {/* Layered Gradient Overlay: Deep forest green to dark charcoal */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B3D2E]/90 via-[#0B3D2E]/75 to-[#14201B]/95" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#0B3D2E]/40 to-[#06251C]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06251C]/75 via-[#06251C]/45 to-[#14201B]/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#06251C]/50 via-[#06251C]/20 to-transparent" />
       </div>
 
       {/* Hero Content */}
@@ -64,7 +64,7 @@ export default function Hero({ t, lang, onSelectInterest }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-6 text-base sm:text-lg md:text-xl text-white/80 max-w-2xl font-normal leading-relaxed"
+          className="mt-6 text-base sm:text-lg md:text-xl text-white/90 max-w-2xl font-normal leading-relaxed text-balance"
         >
           {t.hero.subtitle}
         </motion.p>

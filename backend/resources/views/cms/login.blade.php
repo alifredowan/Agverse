@@ -224,13 +224,29 @@
             <span class="brand-name">AG<span>verse</span></span>
         </a>
 
+        @isset($challenge)
+        <h1>Enter your code</h1>
+        <p class="subtitle">Open your authenticator app and type the 6-digit code. You can also use a recovery code.</p>
+        @else
         <h1>Sign In Below</h1>
         <p class="subtitle">Access the AGverse content &amp; operations console.</p>
+        @endisset
 
         @if ($errors->any())
             <div class="error" role="alert">{{ $errors->first() }}</div>
         @endif
 
+        @isset($challenge)
+        <form action="/admin/two-factor" method="post">
+            @csrf
+            <div class="field">
+                <label for="code">Code <span class="req">*</span></label>
+                <input id="code" name="code" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="123456" required autofocus>
+            </div>
+            <button type="submit" class="submit-btn"><span>Continue</span></button>
+            <p class="subtitle" style="margin-top:1.25rem"><a href="/admin/login" style="color:inherit">Use a different account</a></p>
+        </form>
+        @else
         <form action="/admin/login" method="post">
             @csrf
             <div class="field">
@@ -265,6 +281,7 @@
                 <span>Sign in</span>
             </button>
         </form>
+        @endisset
     </section>
 
     <aside class="visual-pane" aria-hidden="true">

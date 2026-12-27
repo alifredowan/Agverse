@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { X, Calendar as CalendarIcon, Clock, CheckCircle2, User, Mail, Building, ArrowRight } from 'lucide-react';
+import { track } from '../lib/analytics';
 
 // Next working days (Mon–Fri, UAE week), starting tomorrow.
-function upcomingWorkdays(count = 4) {
+function upcomingWorkdays(count = 8) {
   const days = [];
-  const cursor = new Date();
+  const cursor = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dubai' }));
   while (days.length < count) {
     cursor.setDate(cursor.getDate() + 1);
     const weekday = cursor.getDay();
@@ -31,11 +32,37 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
+  const [botCheck, setBotCheck] = useState('');
+  const [taken, setTaken] = useState([]);
+
+  const loadTaken = useCallback(() => {
+    fetch('/api/audit-slots', { headers: { Accept: 'application/json' } })
+      .then((response) => (response.ok ? response.json() : { taken: [] }))
+      .then((data) => setTaken(Array.isArray(data.taken) ? data.taken : []))
+      .catch(() => {});
+  }, []);
+
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    loadTaken();
+    const onKey = (event) => { if (event.key === 'Escape') closeRef.current(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen, loadTaken]);
 
   const [availableDates] = useState(upcomingWorkdays);
   const availableTimes = content.times;
-  const date = availableDates.some((slot) => slot.val === selectedDate) ? selectedDate : availableDates[0]?.val;
-  const time = availableTimes.includes(selectedTime) ? selectedTime : availableTimes[0];
+  const isTaken = (day, slot) => taken.includes(`${day} ${slot}`);
+  const dayFull = (day) => availableTimes.every((slot) => isTaken(day, slot));
+  const date = availableDates.some((slot) => slot.val === selectedDate && !dayFull(slot.val))
+    ? selectedDate
+    : availableDates.find((slot) => !dayFull(slot.val))?.val;
+  const time = availableTimes.includes(selectedTime) && !isTaken(date, selectedTime)
+    ? selectedTime
+    : availableTimes.find((slot) => !isTaken(date, slot));
   const dateLabel = availableDates.find((slot) => slot.val === date);
 
   const handleBooking = async (e) => {
@@ -53,13 +80,17 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
           phone,
           farmName,
           interest: 'Discovery call',
-          notes: `Requested discovery call: ${dateLabel ? `${dateLabel.day} ${dateLabel.date}` : date} at ${time} (Gulf Standard Time).`,
+          preferredDate: date,
+          preferredTime: time,
+          bot_check: botCheck,
         }),
       });
       const data = await response.json().catch(() => ({}));
+      if (response.status === 409) loadTaken();
       if (!response.ok || !data.success) {
         throw new Error(data.message || "We couldn't book your call. Please try again in a moment.");
       }
+      track('generate_lead', { form: 'discovery_call' });
       setReference(data.referenceId || '');
       setIsBooked(true);
     } catch (err) {
@@ -93,6 +124,9 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
       />
 
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="audit-calendar-title"
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -101,11 +135,13 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
         <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
           <div className="flex items-center gap-2">
             <CalendarIcon className="w-5 h-5 text-[#8BC34A]" />
-            <h3 className="font-heading font-bold text-xl text-white">
+            <h3 id="audit-calendar-title" className="font-heading font-bold text-xl text-white">
               {content.title}
             </h3>
           </div>
           <button
+            type="button"
+            aria-label="Close"
             onClick={onClose}
             className="p-1.5 rounded-full hover:bg-white/10 text-white/70 hover:text-white"
           >
@@ -149,7 +185,9 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
                     key={item.val}
                     type="button"
                     onClick={() => setSelectedDate(item.val)}
-                    className={`p-3 rounded-xl border text-center transition-all ${
+                    disabled={dayFull(item.val)}
+                    aria-pressed={date === item.val}
+                    className={`p-3 rounded-xl border text-center transition-all disabled:opacity-30 disabled:cursor-not-allowed ${
                       date === item.val
                         ? 'bg-[#8BC34A] text-[#0B3D2E] border-[#8BC34A] font-bold shadow-md'
                         : 'bg-white/5 border-white/10 text-white hover:bg-white/10'
@@ -173,7 +211,10 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
                     key={slot}
                     type="button"
                     onClick={() => setSelectedTime(slot)}
-                    className={`py-2 px-1 rounded-lg border text-center text-xs transition-all ${
+                    disabled={isTaken(date, slot)}
+                    aria-pressed={time === slot}
+                    title={isTaken(date, slot) ? 'Already booked' : undefined}
+                    className={`py-2 px-1 rounded-lg border text-center text-xs transition-all disabled:opacity-30 disabled:line-through disabled:cursor-not-allowed ${
                       time === slot
                         ? 'bg-[#8BC34A] text-[#0B3D2E] border-[#8BC34A] font-bold'
                         : 'bg-white/5 border-white/10 text-white/80 hover:bg-white/10'
@@ -244,6 +285,17 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
               </div>
             </div>
 
+            <input
+              type="text"
+              name="company_website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={botCheck}
+              onChange={(e) => setBotCheck(e.target.value)}
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
+
             {error && (
               <p role="alert" className="text-sm text-red-300 bg-red-500/10 border border-red-400/30 rounded-lg px-3.5 py-2.5">
                 {error}
@@ -253,7 +305,7 @@ export default function AuditCalendarModal({ isOpen, onClose, content }) {
             <div className="pt-2">
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !date || !time}
                 className="btn-primary w-full text-sm !py-3.5 gap-2 shadow-glow-lime disabled:opacity-60 disabled:cursor-wait"
               >
                 <span>{isSubmitting ? 'Booking…' : content.submitLabel}</span>

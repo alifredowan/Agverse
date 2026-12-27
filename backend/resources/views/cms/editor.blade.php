@@ -3,7 +3,7 @@
 @section('account')
 <div class="who">
     <span class="avatar" aria-hidden="true">{{ \Illuminate\Support\Str::substr($adminEmail ?? 'A', 0, 1) }}</span>
-    <span class="who-text"><strong>Administrator</strong><span>{{ $adminEmail }}</span></span>
+    <span class="who-text"><strong>{{ $account['role'] === 'admin' ? 'Administrator' : 'Editor' }}</strong><span>{{ $adminEmail }}</span></span>
 </div>
 <form method="post" action="/admin/logout">@csrf<button type="submit"><svg class="ic"><use href="#i-logout"/></svg>Sign out</button></form>
 @endsection
@@ -225,6 +225,7 @@
         files: {{ Illuminate\Support\Js::from($files) }},
         templates: {{ Illuminate\Support\Js::from($templates) }},
         settingsTemplate: {{ Illuminate\Support\Js::from($settingsTemplate) }},
+        account: {{ Illuminate\Support\Js::from($account) }},
         audits: {{ Illuminate\Support\Js::from($audits) }},
         messages: {{ Illuminate\Support\Js::from($messages) }},
     };

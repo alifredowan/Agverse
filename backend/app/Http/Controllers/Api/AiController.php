@@ -26,10 +26,10 @@ class AiController extends Controller
     public function ask(Request $request): JsonResponse
     {
         $prompt = trim((string) $request->input('prompt', ''));
-        if ($prompt === '') {
+        if ($prompt === '' || mb_strlen($prompt) > 2000) {
             return response()->json([
                 'success' => false,
-                'message' => 'Field "prompt" is required.',
+                'message' => 'Field "prompt" is required and must be at most 2000 characters.',
             ], 400);
         }
 
@@ -41,16 +41,19 @@ class AiController extends Controller
             ], 503);
         }
 
-        $system = $request->input('system')
-            ?: 'You are AGverse Intelligence, an autonomous agricultural expert in Dubai specializing in precision farming, robotics, drones, and zero-waste crop production.';
-        $model = $request->input('model') ?: 'claude-3-5-sonnet-latest';
+        // The system prompt and model are fixed on the server so the public endpoint cannot be
+        // repurposed as a general proxy for this API key.
+        $system = 'You are AGverse Intelligence, an agricultural assistant for AGverse in Dubai. '
+            .'Only answer questions about precision farming, agricultural robotics, drones, irrigation and AGverse services. '
+            .'Politely decline anything else. Keep answers under 200 words.';
+        $model = config('services.anthropic.model');
 
-        $response = Http::withHeaders([
+        $response = Http::timeout(30)->withHeaders([
             'x-api-key' => $apiKey,
             'anthropic-version' => '2023-06-01',
         ])->post('https://api.anthropic.com/v1/messages', [
             'model' => $model,
-            'max_tokens' => 1024,
+            'max_tokens' => 400,
             'system' => $system,
             'messages' => [
                 ['role' => 'user', 'content' => $prompt],
@@ -58,10 +61,12 @@ class AiController extends Controller
         ]);
 
         if ($response->failed()) {
+            report(new \RuntimeException('Claude API error: '.$response->status().' '.$response->json('error.message')));
+
             return response()->json([
                 'success' => false,
-                'message' => $response->json('error.message') ?? 'Error communicating with Claude API.',
-            ], 500);
+                'message' => 'The assistant is unavailable right now. Please try again later.',
+            ], 502);
         }
 
         return response()->json([

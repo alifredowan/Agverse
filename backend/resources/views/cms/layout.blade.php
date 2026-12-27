@@ -241,6 +241,8 @@
     <symbol id="i-article" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
     <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M22 21a7 7 0 0 0-4-6.3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
@@ -278,10 +280,17 @@
             <a href="#/dashboard" data-route="dashboard"><svg class="ic"><use href="#i-dashboard"/></svg>Dashboard</a>
             <a href="#/pages" data-route="pages"><svg class="ic"><use href="#i-page"/></svg>Pages</a>
             <a href="#/articles" data-route="articles"><svg class="ic"><use href="#i-article"/></svg>Articles</a>
+            @can('admin')
             <a href="#/settings" data-route="settings"><svg class="ic"><use href="#i-settings"/></svg>Site settings</a>
             <div class="nav-group">Inbox</div>
             <a href="#/audits" data-route="audits"><svg class="ic"><use href="#i-sprout"/></svg>Audit requests<span class="count num" data-count="audits"></span></a>
             <a href="#/messages" data-route="messages"><svg class="ic"><use href="#i-mail"/></svg>Messages<span class="count num" data-count="messages"></span></a>
+            @endcan
+            <div class="nav-group">Account</div>
+            @can('admin')
+            <a href="#/users" data-route="users"><svg class="ic"><use href="#i-users"/></svg>Team</a>
+            @endcan
+            <a href="#/security" data-route="security"><svg class="ic"><use href="#i-lock"/></svg>Account security</a>
         </nav>
         <div class="side-foot">
             @yield('account')

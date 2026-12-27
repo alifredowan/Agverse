@@ -44,7 +44,7 @@ export const translations = {
     },
     technology: {
       title: 'Our Technology',
-      subtitle: 'Dark charcoal architecture powering autonomous field execution around the clock.',
+      subtitle: 'AI, robotics and drones working as one system — monitoring, deciding and acting in the field around the clock.',
       learnMore: 'Learn more',
       modalTitle: 'Technical Overview',
       modalClose: 'Close',
@@ -64,7 +64,7 @@ export const translations = {
           id: 'robotics',
           title: 'Autonomous Robotics',
           description: 'Solar-powered robots for planting, mechanical weeding and harvesting, working 24/7 without diesel emissions under extreme desert heat.',
-          image: '/images/robotics-field.jpg',
+          image: '/assets/AI-brain-2.jpeg',
           bullets: [
             'Zero-emission solar drive with autonomous inductive charging stations for 24/7 continuity.',
             'Non-chemical precision laser & mechanical weeding, eliminating synthetic herbicide dependence.',
@@ -75,7 +75,7 @@ export const translations = {
           id: 'drones',
           title: 'Advanced Drone Fleet',
           description: 'Multi-spectral sensors that map thousands of hectares and detect moisture stress, nutrient deficiency and pests early.',
-          image: '/images/drone-fleet.jpg',
+          image: '/assets/AI-brain-3.jpeg',
           bullets: [
             '6-band multispectral radiometric sensors resolving ground detail down to 1.2 cm per pixel.',
             'Weatherproof autonomous launch hives capable of operating in 48°C ambient conditions.',
@@ -305,7 +305,7 @@ export const translations = {
           id: 'robotics',
           title: 'الروبوتات الحقلية المستقلة',
           description: 'روبوتات تعمل بالطاقة الشمسية 24/7 للبذر ومكافحة الأعشاب ميكانيكياً والحصاد دون أي انبعاثات وقود.',
-          image: '/images/robotics-field.jpg',
+          image: '/assets/AI-brain-2.jpeg',
           bullets: [
             'محركات شمسية خالية من الانبعاثات مع محطات شحن استقرائي ذاتية.',
             'مكافحة دقيقة للأعشاب بالليزر الميكانيكي مما يلغي استخدام مبيدات الأعشاب.',
@@ -316,7 +316,7 @@ export const translations = {
           id: 'drones',
           title: 'أسطول الطائرات المسيرة المتقدم',
           description: 'مستشعرات متعددة الأطياف تمسح مساحات شاسعة وتكشف الإجهاد المائي ونقص المغذيات مبكراً بدقة عالية.',
-          image: '/images/drone-fleet.jpg',
+          image: '/assets/AI-brain-3.jpeg',
           bullets: [
             'مستشعرات طيفية بست نطاقات ترصد تفاصيل الأرض بدقة 1.2 سم لكل بكسل.',
             'خلايا إطلاق هبوط ذاتية مقاومة للعوامل الجوية وتعمل حتى حرارة 48 درجة مئوية.',

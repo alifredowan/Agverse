@@ -19,10 +19,6 @@ export default function DroneSimulator({ t }) {
       <div className="section-container">
         {/* Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8BC34A] mb-3">
-            <Plane className="w-4 h-4 text-[#8BC34A]" />
-            <span>{t.ndviDemo.title}</span>
-          </div>
           <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
             {t.ndviDemo.title}
           </h2>

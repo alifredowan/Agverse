@@ -60,6 +60,9 @@ const sectionCopy = {
 const types = ['hero', 'about', 'technology', 'stats', 'ctaBanner', 'sustainability', 'roi', 'ndviDemo', 'caseStudies', 'faq', 'contact'];
 const destinations = { about: '#about', technology: '#technology', sustainability: '#sustainability', roi: '#roi', proof: '#case-studies', faq: '#faq' };
 
+// Each technology links to its own page.
+const productPages = { ai: '/ai-machine-learning', robotics: '/autonomous-robotics', drones: '/drone-fleet' };
+
 export const defaultPage = {
   blocks: types.map((type) => ({ id: type, type, enabled: true })),
   content: Object.fromEntries(Object.entries(translations).map(([lang, t]) => [lang, {
@@ -70,7 +73,7 @@ export const defaultPage = {
       youtube: '', mp4: '', videoLabel: lang === 'ar' ? 'شاهد الفيديو' : 'Watch video',
       primaryHref: '#contact', secondaryHref: '#technology', scrollHref: '#about',
     },
-    technology: { ...t.technology, ...sectionCopy.technology, items: t.technology.items.map((item) => ({ ...item, alt: item.title })) },
+    technology: { ...t.technology, ...sectionCopy.technology, items: t.technology.items.map((item) => ({ ...item, alt: item.title, href: productPages[item.id] })) },
     roi: {
       ...Object.fromEntries(Object.entries(t.roi).filter(([key]) => key !== 'crops')),
       ...sectionCopy.roi,
@@ -79,11 +82,11 @@ export const defaultPage = {
       parametersTitle: 'Farm Parameters',
     },
     ndviDemo: { ...t.ndviDemo, ...sectionCopy.ndviDemo, hotspots, image: '/images/hero-farm.jpg', alt: lang === 'ar' ? 'صورة جوية لأرض زراعية' : 'Aerial view of surveyed farmland', flightLabel: 'Live Flight Path: Drone Hive #02 (Al Ain Sector 4)' },
-    caseStudies: { ...t.caseStudies, ...sectionCopy.caseStudies, certifications: [
-      { label: 'UAE National Food Security Strategy 2051', sub: 'Technology Alignment' },
-      { label: 'Global G.A.P. Compliant', sub: 'Farm Traceability Standard' },
-      { label: 'ISO 14001 Certified', sub: 'Environmental Management' },
-      { label: 'Solar Impulse Efficient Solution', sub: 'Clean Tech Endorsement' },
+    caseStudies: { ...t.caseStudies, ...sectionCopy.caseStudies, items: t.caseStudies.items.map((item) => ({ ...item, proof: '' })), certifications: [
+      { label: 'UAE National Food Security Strategy 2051', sub: 'Technology Alignment', proof: '' },
+      { label: 'Global G.A.P. Compliant', sub: 'Farm Traceability Standard', proof: '' },
+      { label: 'ISO 14001 Certified', sub: 'Environmental Management', proof: '' },
+      { label: 'Solar Impulse Efficient Solution', sub: 'Clean Tech Endorsement', proof: '' },
     ] },
   }])),
 };
@@ -139,7 +142,7 @@ const globalCopy = {
     ],
     "title": "Schedule Farm Tech Audit Call",
     "confirmed": "Discovery Call Confirmed!",
-    "confirmation": "We have reserved {time} on {date} (GST Dubai Time). A calendar invitation with Google Meet link has been sent to {email}.",
+    "confirmation": "We have reserved {time} on {date} (GST Dubai Time). A confirmation email with a calendar invitation has been sent to {email}.",
     "done": "Done",
     "dateLabel": "Select Date (Gulf Standard Time)",
     "timeLabel": "Select Time Slot (30 Mins)",
@@ -155,10 +158,22 @@ export const defaultSettings = Object.fromEntries(Object.entries(translations).m
   const links = Object.entries(destinations).map(([key, href]) => ({ label: t.nav[key], href }));
   return [lang, {
     ...globalCopy,
-    brand: 'AGverse', logo: '', logoAlt: 'AGverse', seoTitle: defaultPage.content[lang].meta.title, seoDescription: t.hero.subtitle,
+    brand: 'AGverse', logo: '', logoAlt: 'AGverse', whatsapp: '', analyticsId: '', seoTitle: defaultPage.content[lang].meta.title, seoDescription: t.hero.subtitle,
     nav: { ...t.nav, links: [...links, { label: lang === 'ar' ? 'المقالات' : 'Articles', href: '/articles' }] },
     footer: {
-      ...t.footer, navigationLabel: 'Navigation', backToTop: 'Back to Top', links: [...links, { label: t.nav.contact, href: '#contact' }],
+      ...t.footer, backToTop: lang === 'ar' ? 'العودة إلى الأعلى' : 'Back to top',
+      groups: [
+        { title: lang === 'ar' ? 'التقنيات' : 'Technology', links: [
+          ...t.technology.items.map((item) => ({ label: item.title, href: productPages[item.id] })),
+          { label: t.nav.roi, href: '#roi' },
+        ] },
+        { title: lang === 'ar' ? 'الشركة' : 'Company', links: [
+          ...links.filter((link) => !['#technology', '#roi'].includes(link.href)),
+          { label: lang === 'ar' ? 'المقالات' : 'Articles', href: '/articles' },
+        ] },
+      ],
+      contactTitle: lang === 'ar' ? 'تواصل معنا' : 'Talk to us', email: t.contact.email, phone: t.contact.phone,
+      callLabel: lang === 'ar' ? 'احجز مكالمة استكشافية' : 'Book a discovery call',
       linkedin: 'https://linkedin.com/company/agverse-tech', x: 'https://x.com/agverse_tech', instagram: 'https://instagram.com/agverse.ae', facebook: 'https://facebook.com/agverse.ae',
     },
   }];
